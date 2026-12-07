@@ -214,6 +214,9 @@ async function apiRequest(path, options = {}) {
         body: body !== undefined ? (isFormData ? body : JSON.stringify(body)) : undefined,
     };
 
+    const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+    const targetUrl = `${API_BASE_URL}${normalizedPath}`;
+
     const startedAt = Date.now();
     const maxAttempts = normalizedMethod === "GET" ? GET_RETRY_DELAYS_MS.length + 1 : 1;
     let response = null;
@@ -233,7 +236,7 @@ async function apiRequest(path, options = {}) {
 
             try {
                 response = await fetchWithTimeout(
-                    `${API_BASE_URL}${path}`,
+                    targetUrl,
                     fetchOptions,
                     remainingMs
                 );
