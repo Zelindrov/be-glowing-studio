@@ -1,4 +1,4 @@
-const PRODUCTION_API_URL = "https://SEU-BACKEND.onrender.com";
+const PRODUCTION_API_URL = "https://be-glowing-studio.onrender.com";
 
 const LOCAL_HOSTNAMES = new Set(["127.0.0.1", "localhost"]);
 
