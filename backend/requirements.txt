@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic-settings
+python-multipart
+pwdlib[argon2]
+pyjwt
+psycopg[binary]
+pillow
+pymupdf

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be Glowing Joias &amp; Glam Beauty Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-brand-canvas text-brand-ink min-h-screen flex flex-col selection:bg-[#C5A059]/25">
+    <header class="fixed top-0 inset-x-0 z-40 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="h-20 flex items-center justify-between gap-4">
+                <a href="#" class="flex flex-col leading-none group">
+                    <span class="font-editorial text-xl sm:text-3xl font-semibold tracking-wide text-brand-ink">
+                        Be Glowing <span class="text-brand-gold font-normal">&amp;</span> Glam Beauty
+                    </span>
+                    <span class="text-[10px] uppercase tracking-[0.26em] text-[#78716C] mt-0.5 group-hover:text-brand-gold transition-colors">
+                        Joias &amp; Studio de Maquiagem
+                    </span>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-9 text-sm font-medium tracking-wide text-[#44403C]">
+                    <a href="#joias" class="hover:text-brand-gold transition-colors">Joias</a>
+                    <a href="#sob-encomenda" class="hover:text-brand-gold transition-colors">Sob Encomenda</a>
+                    <a href="#maquiagem" class="hover:text-brand-gold transition-colors">Maquiagem &amp; Agenda</a>
+                </nav>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button
+                        id="headerSearchToggle"
+                        type="button"
+                        aria-label="Buscar joias"
+                        class="p-2.5 rounded-full text-[#44403C] hover:text-brand-ink hover:bg-[#EFE9E3]/70 transition-colors"
+                    >
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+
+                    <button
+                        id="cartOpenBtn"
+                        type="button"
+                        aria-label="Abrir sacola"
+                        class="relative p-2.5 rounded-full text-[#44403C] hover:text-brand-ink hover:bg-[#EFE9E3]/70 transition-colors"
+                    >
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span
+                            id="cartBadgeCount"
+                            class="hidden absolute -top-0.5 -right-0.5 min-w-[20px] h-5 px-1 rounded-full bg-brand-ink text-[#FAF8F5] text-[11px] font-semibold flex items-center justify-center"
+                        >0</span>
+                    </button>
+
+                    <a
+                        href="admin.html"
+                        class="hidden sm:inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-[#78716C] hover:text-brand-ink border border-transparent hover:border-[#D6CEC2] rounded-full px-3 py-1.5 transition-all"
+                    >
+                        Admin
+                    </a>
+
+                    <button
+                        id="mobileMenuToggle"
+                        type="button"
+                        aria-label="Abrir menu"
+                        class="md:hidden p-2.5 rounded-full text-[#44403C] hover:bg-[#EFE9E3]/70 transition-colors"
+                    >
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="headerSearchBar" class="hidden pb-4">
+                <div class="relative max-w-xl mx-auto">
+                    <i data-lucide="search" class="w-4 h-4 text-[#78716C] absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input
+                        id="headerSearchInput"
+                        type="text"
+                        placeholder="Buscar por anéis, brincos, prata 925, banho 18k..."
+                        class="input-editorial pl-11 pr-4 py-2.5 rounded-full bg-white/95"
+                    >
+                </div>
+            </div>
+
+            <div id="mobileMenuPanel" class="hidden md:hidden pb-5 pt-2 border-t border-brand-subtle">
+                <div class="flex flex-col gap-3 text-sm font-medium text-[#44403C]">
+                    <a href="#joias" class="py-1.5 hover:text-brand-gold transition-colors">Joias</a>
+                    <a href="#sob-encomenda" class="py-1.5 hover:text-brand-gold transition-colors">Sob Encomenda</a>
+                    <a href="#maquiagem" class="py-1.5 hover:text-brand-gold transition-colors">Maquiagem &amp; Agenda</a>
+                    <a href="admin.html" class="py-1.5 text-xs uppercase tracking-[0.18em] text-[#78716C]">Área Administrativa</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 pt-20">
+        <section id="heroSection" class="hero-editorial flex items-center">
+            <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
+                <div class="max-w-2xl animate-fade-in">
+                    <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.28em] text-[#E6CFA3] font-medium mb-5">
+                        <span class="w-8 h-px bg-[#C5A059]"></span>
+                        Be Glowing Joias · Glam Beauty Studio
+                    </span>
+                    <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-medium text-[#FAF8F5] leading-[1.06] tracking-tight">
+                        Brilho atemporal em joias e beleza autoral para cada ocasião.
+                    </h1>
+                    <p class="mt-6 text-base sm:text-lg text-[#F5EFE8]/90 font-light leading-relaxed max-w-xl">
+                        Descubra peças em Prata 925 legítima e semijoias banhadas a Ouro 18k da <strong class="font-medium text-white">Be Glowing</strong>, combinadas às produções exclusivas de maquiagem do <strong class="font-medium text-white">Glam Beauty Studio</strong> por Beatriz Junqueira.
+                    </p>
+                    <div class="mt-10 flex flex-wrap items-center gap-4 animate-fade-in animate-fade-delay-1">
+                        <a
+                            href="#joias"
+                            class="btn-gold inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-medium tracking-wide shadow-lg shadow-black/20"
+                        >
+                            <span>Explorar Joias</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a
+                            href="#maquiagem"
+                            class="btn-outline-light inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-medium tracking-wide"
+                        >
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Agendar Maquiagem</span>
+                        </a>
+                    </div>
+                    <div class="mt-12 pt-8 border-t border-white/20 grid grid-cols-3 gap-6 max-w-lg text-[#FAF8F5]/85 animate-fade-in animate-fade-delay-2">
+                        <div>
+                            <p class="font-editorial text-2xl text-[#E6CFA3]">Prata 925</p>
+                            <p class="text-xs text-white/75 mt-0.5">Be Glowing Joias</p>
+                        </div>
+                        <div>
+                            <p class="font-editorial text-2xl text-[#E6CFA3]">Ouro 18k</p>
+                            <p class="text-xs text-white/75 mt-0.5">Banho níquel free</p>
+                        </div>
+                        <div>
+                            <p class="font-editorial text-2xl text-[#E6CFA3]">Glam Studio</p>
+                            <p class="text-xs text-white/75 mt-0.5">Por Beatriz Junqueira</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="joias" class="py-20 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-brand-subtle">
+                    <div>
+                        <p class="text-xs uppercase tracking-[0.26em] text-brand-gold font-medium">Vitrine Be Glowing</p>
+                        <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-brand-ink mt-2">
+                            Catálogo de Joias
+                        </h2>
+                        <p class="text-sm text-[#57534E] mt-2 max-w-xl">
+                            Seleção de peças delicadas e marcantes para elevar o seu dia a dia ou completar a sua produção de festa.
+                        </p>
+                    </div>
+
+                    <div class="w-full lg:w-80">
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-[#78716C] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input
+                                id="catalogSearchInput"
+                                type="text"
+                                placeholder="Buscar peça ou material..."
+                                class="input-editorial pl-10 pr-9 rounded-full"
+                            >
+                            <button
+                                id="catalogSearchClear"
+                                type="button"
+                                aria-label="Limpar busca"
+                                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#78716C] hover:text-brand-ink"
+                            >
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0">
+                        <button type="button" data-category="" class="category-pill active shrink-0 px-4 py-2 rounded-full text-xs font-medium tracking-wide">Todas</button>
+                        <button type="button" data-category="aneis" class="category-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium tracking-wide">Anéis</button>
+                        <button type="button" data-category="brincos" class="category-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium tracking-wide">Brincos</button>
+                        <button type="button" data-category="colares" class="category-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium tracking-wide">Colares</button>
+                        <button type="button" data-category="pulseiras" class="category-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium tracking-wide">Pulseiras</button>
+                        <button type="button" data-category="aliancas" class="category-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium tracking-wide">Alianças</button>
+                        <button type="button" data-category="prata-925" class="category-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium tracking-wide">Prata 925</button>
+                        <button type="button" data-category="banhado-18k" class="category-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium tracking-wide">Banhado 18k</button>
+                    </div>
+                    <p id="catalogResultCount" class="text-xs text-[#78716C] shrink-0">Carregando peças...</p>
+                </div>
+
+                <div id="productsGrid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10"></div>
+
+                <div id="productsEmptyState" class="hidden mt-12 text-center py-16 px-6 rounded-2xl border border-brand-subtle bg-white/70">
+                    <i data-lucide="gem" class="w-10 h-10 text-brand-gold mx-auto mb-3"></i>
+                    <h3 class="font-editorial text-2xl text-brand-ink">Nenhuma joia encontrada</h3>
+                    <p class="text-sm text-[#57534E] mt-1">Tente outra categoria ou limpe os filtros para ver toda a coleção.</p>
+                    <button id="resetFiltersBtn" type="button" class="btn-primary mt-5 px-6 py-2.5 rounded-full text-xs font-medium tracking-wide">
+                        Ver todas as peças
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="sob-encomenda" class="py-20 sm:py-24 border-y border-brand-subtle bg-white/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    <div class="lg:col-span-5">
+                        <p class="text-xs uppercase tracking-[0.26em] text-brand-gold font-medium">Ateliê Personalizado</p>
+                        <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-brand-ink mt-2 leading-tight">
+                            Peças Sob Encomenda &amp; Alianças
+                        </h2>
+                        <p class="mt-4 text-sm sm:text-base text-[#57534E] leading-relaxed">
+                            Criamos alianças, anéis de compromisso, pingentes com iniciais e joias sob medida em Prata 925 legítima ou Ouro 18k, com gravação personalizada para eternizar a sua história.
+                        </p>
+
+                        <div class="mt-8 space-y-4">
+                            <div class="flex items-start gap-3.5 p-4 rounded-xl bg-brand-canvas border border-brand-subtle">
+                                <div class="w-9 h-9 rounded-full bg-[#EFE9E3] flex items-center justify-center shrink-0 text-brand-gold">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-semibold text-brand-ink">Prata 925 &amp; Ouro 18k</h3>
+                                    <p class="text-xs text-[#57534E] mt-0.5">Materiais nobres com acabamento polido ou fosco e conforto anatômico.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5 p-4 rounded-xl bg-brand-canvas border border-brand-subtle">
+                                <div class="w-9 h-9 rounded-full bg-[#EFE9E3] flex items-center justify-center shrink-0 text-brand-gold">
+                                    <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-semibold text-brand-ink">Gravação Exclusiva</h3>
+                                    <p class="text-xs text-[#57534E] mt-0.5">Nomes, datas especiais, numeração exata e detalhes desenhados sob consulta.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5 p-4 rounded-xl bg-brand-canvas border border-brand-subtle">
+                                <div class="w-9 h-9 rounded-full bg-[#EFE9E3] flex items-center justify-center shrink-0 text-brand-gold">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-semibold text-brand-ink">Orçamento Direto no WhatsApp</h3>
+                                    <p class="text-xs text-[#57534E] mt-0.5">Envie os detalhes ao lado e receba atendimento personalizado da nossa equipe.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div class="bg-white rounded-2xl border border-brand-subtle p-6 sm:p-8 shadow-sm">
+                            <div class="mb-6">
+                                <h3 class="font-editorial text-3xl text-brand-ink">Solicitar Orçamento Personalizado</h3>
+                                <p class="text-xs text-[#78716C] mt-1">Preencha os detalhes da peça desejada para registrarmos o seu pedido.</p>
+                            </div>
+
+                            <form id="customOrderForm" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="customClientName" class="block text-xs font-medium text-[#44403C] mb-1.5">Seu nome completo *</label>
+                                        <input id="customClientName" type="text" required minlength="2" placeholder="Ex.: Mariana Silva" class="input-editorial">
+                                    </div>
+                                    <div>
+                                        <label for="customClientWhatsapp" class="block text-xs font-medium text-[#44403C] mb-1.5">WhatsApp *</label>
+                                        <input id="customClientWhatsapp" type="tel" required minlength="8" placeholder="(48) 9614-7646" class="input-editorial">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div class="sm:col-span-1">
+                                        <label for="customJewelryType" class="block text-xs font-medium text-[#44403C] mb-1.5">Tipo de joia *</label>
+                                        <input id="customJewelryType" type="text" required minlength="2" placeholder="Ex.: Par de Alianças" class="input-editorial">
+                                    </div>
+                                    <div>
+                                        <label for="customMaterial" class="block text-xs font-medium text-[#44403C] mb-1.5">Material *</label>
+                                        <select id="customMaterial" required class="input-editorial">
+                                            <option value="prata-925">Prata 925</option>
+                                            <option value="ouro-18k">Ouro 18k</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="customDesiredDate" class="block text-xs font-medium text-[#44403C] mb-1.5">Data desejada</label>
+                                        <input id="customDesiredDate" type="date" class="input-editorial">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="customEngravingDetails" class="block text-xs font-medium text-[#44403C] mb-1.5">Gravação, numeração ou detalhes *</label>
+                                    <textarea
+                                        id="customEngravingDetails"
+                                        rows="3"
+                                        required
+                                        minlength="2"
+                                        placeholder="Informe tamanhos, largura desejada, texto para gravação ou referências..."
+                                        class="input-editorial resize-none"
+                                    ></textarea>
+                                </div>
+
+                                <div id="customOrderError" class="hidden rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs px-4 py-3"></div>
+
+                                <button
+                                    id="customOrderSubmitBtn"
+                                    type="submit"
+                                    class="btn-primary w-full py-3.5 px-6 rounded-full text-sm font-medium tracking-wide inline-flex items-center justify-center gap-2"
+                                >
+                                    <span>Registrar Pedido Sob Encomenda</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </form>
+
+                            <div id="customOrderSuccessBox" class="hidden mt-6 rounded-xl border border-emerald-200 bg-emerald-50/70 p-5">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                                        <i data-lucide="check" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="text-sm font-semibold text-emerald-950">Solicitação registrada com sucesso!</h4>
+                                        <p id="customOrderSuccessSummary" class="text-xs text-emerald-900/80 mt-1 whitespace-pre-line"></p>
+                                        <div class="mt-4 flex flex-wrap items-center gap-3">
+                                            <a
+                                                id="customOrderWhatsappLink"
+                                                href="#"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1FB858] text-white text-xs font-semibold px-5 py-2.5 rounded-full transition-colors"
+                                            >
+                                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                                <span>Enviar Orçamento no WhatsApp</span>
+                                            </a>
+                                            <button
+                                                id="customOrderResetBtn"
+                                                type="button"
+                                                class="text-xs font-medium text-[#57534E] hover:text-brand-ink underline"
+                                            >
+                                                Fazer outra solicitação
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="maquiagem" class="bg-brand-makeup py-20 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <p class="text-xs uppercase tracking-[0.26em] text-brand-gold font-medium">Glam Beauty Studio · Por Beatriz Junqueira</p>
+                    <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-brand-ink mt-2">
+                        Glam Beauty Studio &amp; Agendamento
+                    </h2>
+                    <p class="text-sm sm:text-base text-[#57534E] mt-3 leading-relaxed">
+                        Beleza radiante com técnicas de longa duração. Escolha o seu atendimento no Glam Beauty Studio, consulte os horários livres em tempo real e já separe joias da Be Glowing para combinar com a sua produção.
+                    </p>
+                    <div class="mt-5 flex flex-wrap items-center gap-3">
+                        <a
+                            href="https://www.instagram.com/biajunqueiramake/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center text-center gap-2 px-6 py-3 rounded-full bg-white/85 border border-brand-subtle text-xs font-medium text-brand-ink hover:border-brand-gold transition-colors"
+                        >
+                            <i data-lucide="instagram" class="w-4 h-4 shrink-0 text-brand-gold"></i>
+                            <span class="leading-tight">Maquiagem — Beatriz Junqueira: <strong>@biajunqueiramake</strong></span>
+                        </a>
+                        <a
+                            href="https://www.instagram.com/beglowiing/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center text-center gap-2 px-6 py-3 rounded-full bg-white/85 border border-brand-subtle text-xs font-medium text-brand-ink hover:border-brand-gold transition-colors"
+                        >
+                            <i data-lucide="instagram" class="w-4 h-4 shrink-0 text-brand-gold"></i>
+                            <span class="leading-tight">Joias — BE GLOWING: <strong>@beglowiing</strong></span>
+                        </a>
+                    </div>
+                </div>
+
+                <div id="makeupServicesGrid" class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8"></div>
+
+                <div id="bookingSectionCard" class="mt-14 bg-white rounded-3xl border border-brand-subtle p-6 sm:p-10 shadow-sm">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-brand-subtle">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.24em] text-brand-gold font-medium">Agenda Inteligente</span>
+                            <h3 class="font-editorial text-3xl sm:text-4xl text-brand-ink mt-1">
+                                Reserve seu Horário
+                            </h3>
+                        </div>
+                        <p class="text-xs text-[#78716C]">
+                            Atendimento mediante agendamento · Confirmação rápida via WhatsApp
+                        </p>
+                    </div>
+
+                    <form id="bookingForm" class="mt-8 space-y-10">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                            <div class="lg:col-span-6 space-y-6">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-7 h-7 rounded-full bg-brand-ink text-[#FAF8F5] text-xs font-semibold flex items-center justify-center">1</span>
+                                    <h4 class="font-editorial text-2xl text-brand-ink">Serviço, Data &amp; Horário</h4>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="bookingServiceSelect" class="block text-xs font-medium text-[#44403C] mb-1.5">Serviço de maquiagem *</label>
+                                        <select id="bookingServiceSelect" required class="input-editorial"></select>
+                                    </div>
+                                    <div>
+                                        <label for="bookingDateInput" class="block text-xs font-medium text-[#44403C] mb-1.5">Data do atendimento *</label>
+                                        <input id="bookingDateInput" type="date" required class="input-editorial">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label class="text-xs font-medium text-[#44403C]">Horários disponíveis *</label>
+                                        <span id="bookingSlotsHint" class="text-xs text-[#78716C]">Selecione serviço e data</span>
+                                    </div>
+                                    <div id="bookingSlotsContainer" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-6 space-y-6">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-7 h-7 rounded-full bg-brand-ink text-[#FAF8F5] text-xs font-semibold flex items-center justify-center">2</span>
+                                    <h4 class="font-editorial text-2xl text-brand-ink">Local &amp; Seus Dados</h4>
+                                </div>
+
+                                <div>
+                                    <span class="block text-xs font-medium text-[#44403C] mb-2">Onde prefere ser atendida? *</span>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <label class="cursor-pointer">
+                                            <input id="bookingLocationStudio" type="radio" name="location_type" value="studio" checked class="peer sr-only">
+                                            <div class="rounded-xl border border-[#D6CEC2] p-3.5 peer-checked:border-brand-ink peer-checked:bg-[#FAF8F5] transition-all">
+                                                <div class="flex items-center gap-2 text-sm font-medium text-brand-ink">
+                                                    <i data-lucide="store" class="w-4 h-4 text-brand-gold"></i>
+                                                    <span>No Studio</span>
+                                                </div>
+                                                <p class="text-[11px] text-[#78716C] mt-1">Ambiente preparado no Glam Beauty Studio</p>
+                                            </div>
+                                        </label>
+
+                                        <label class="cursor-pointer">
+                                            <input id="bookingLocationDomicilio" type="radio" name="location_type" value="domicilio" class="peer sr-only">
+                                            <div class="rounded-xl border border-[#D6CEC2] p-3.5 peer-checked:border-brand-ink peer-checked:bg-[#FAF8F5] transition-all">
+                                                <div class="flex items-center gap-2 text-sm font-medium text-brand-ink">
+                                                    <i data-lucide="home" class="w-4 h-4 text-brand-gold"></i>
+                                                    <span>A Domicílio</span>
+                                                </div>
+                                                <p class="text-[11px] text-[#78716C] mt-1">Vamos até você no endereço informado</p>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div id="bookingStudioAddressBox" class="rounded-xl border border-brand-subtle bg-[#FAF8F5] p-3.5 flex items-start justify-between gap-3">
+                                    <div class="flex items-start gap-2.5">
+                                        <i data-lucide="map-pin" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i>
+                                        <div>
+                                            <p class="text-xs font-semibold text-brand-ink">Endereço do Glam Beauty Studio</p>
+                                            <p class="text-xs text-[#57534E] mt-0.5">Rua Tácito Pinho, 149 — Campo de Fora, Laguna - SC</p>
+                                        </div>
+                                    </div>
+                                    <a
+                                        href="https://www.google.com/maps/search/?api=1&query=Rua+Tacito+Pinho+149+Campo+de+Fora+Laguna+SC"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold text-brand-gold hover:text-brand-ink transition-colors underline"
+                                    >
+                                        <span>Ver no mapa</span>
+                                        <i data-lucide="external-link" class="w-3 h-3"></i>
+                                    </a>
+                                </div>
+
+                                <div id="bookingAddressWrapper" class="hidden space-y-3">
+                                    <div>
+                                        <label for="bookingClientAddress" class="block text-xs font-medium text-[#44403C] mb-1.5">Endereço completo para atendimento *</label>
+                                        <input id="bookingClientAddress" type="text" placeholder="Rua, número, complemento e bairro" class="input-editorial">
+                                    </div>
+                                    <div id="bookingTravelFeeNotice" class="rounded-xl border border-amber-300 bg-amber-50/90 p-3.5 flex items-start gap-2.5">
+                                        <i data-lucide="info" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5"></i>
+                                        <p class="text-xs text-amber-950 leading-relaxed">
+                                            <strong>Taxa de Deslocamento (Atendimento a Domicílio):</strong> O valor do deslocamento será somado ao valor da maquiagem e varia de <strong>R$ 30,00 a R$ 50,00</strong> conforme o bairro (acima de 4 pessoas no mesmo atendimento, não é cobrado deslocamento). <strong>Lembrete:</strong> o valor exato da taxa será combinado diretamente pelo WhatsApp de acordo com o seu endereço.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="bookingClientName" class="block text-xs font-medium text-[#44403C] mb-1.5">Seu nome *</label>
+                                        <input id="bookingClientName" type="text" required minlength="2" placeholder="Como prefere ser chamada" class="input-editorial">
+                                    </div>
+                                    <div>
+                                        <label for="bookingClientWhatsapp" class="block text-xs font-medium text-[#44403C] mb-1.5">WhatsApp *</label>
+                                        <input id="bookingClientWhatsapp" type="tel" required minlength="8" placeholder="(48) 9614-7646" class="input-editorial">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="bookingNotes" class="block text-xs font-medium text-[#44403C] mb-1.5">Observações (opcional)</label>
+                                    <textarea
+                                        id="bookingNotes"
+                                        rows="2"
+                                        placeholder="Tipo de evento, referências de cores ou preferências de pele..."
+                                        class="input-editorial resize-none"
+                                    ></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-8 border-t border-brand-subtle">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-7 h-7 rounded-full bg-brand-gold text-white text-xs font-semibold flex items-center justify-center">3</span>
+                                    <div>
+                                        <h4 class="font-editorial text-2xl text-brand-ink">Complete sua produção</h4>
+                                        <p class="text-xs text-[#57534E]">Marque as joias que deseja experimentar ou já garantir junto no dia da sua make.</p>
+                                    </div>
+                                </div>
+                                <span id="crossSellSelectedCount" class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full text-xs font-medium bg-[#FAF8F5] border border-brand-subtle text-[#57534E]">
+                                    0 peças selecionadas
+                                </span>
+                            </div>
+
+                            <div id="crossSellGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                        </div>
+
+                        <div id="bookingError" class="hidden rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs px-4 py-3"></div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                            <p class="text-xs text-[#78716C]">
+                                Ao confirmar, reservamos seu horário provisoriamente e geramos sua mensagem pronta para o WhatsApp.
+                            </p>
+                            <button
+                                id="bookingSubmitBtn"
+                                type="submit"
+                                class="btn-primary px-8 py-4 rounded-full text-sm font-medium tracking-wide inline-flex items-center justify-center gap-2 shrink-0"
+                            >
+                                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                                <span>Confirmar Agendamento</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-brand-ink text-[#E7E1D8] border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div class="md:col-span-2">
+                    <p class="font-editorial text-3xl text-[#FAF8F5] font-medium">Be Glowing &amp; Glam Beauty Studio</p>
+                    <p class="text-sm text-[#A8A29E] mt-3 max-w-md leading-relaxed">
+                        Semijoias banhadas a Ouro 18k e Prata e peças legítimas em Prata 925 pela <strong class="text-[#E6CFA3] font-medium">Be Glowing</strong>, unidas à maquiagem profissional do <strong class="text-[#E6CFA3] font-medium">Glam Beauty Studio</strong> por Beatriz Junqueira.
+                    </p>
+                    <div class="mt-5 inline-flex items-center gap-2 text-xs text-[#E6CFA3] bg-white/5 border border-white/10 rounded-full px-4 py-2">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span>Garantia de 3 meses no banho · Peças níquel free</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.22em] text-[#C5A059] font-semibold">Navegação</h4>
+                    <ul class="mt-4 space-y-2.5 text-sm text-[#D6D3D1]">
+                        <li><a href="#joias" class="hover:text-white transition-colors">Catálogo de Joias — Be Glowing</a></li>
+                        <li><a href="#sob-encomenda" class="hover:text-white transition-colors">Peças Sob Encomenda</a></li>
+                        <li><a href="#maquiagem" class="hover:text-white transition-colors">Glam Beauty Studio &amp; Agenda</a></li>
+                        <li><a href="admin.html" class="hover:text-white transition-colors">Acesso Administrativo</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.22em] text-[#C5A059] font-semibold">Contato &amp; Localização</h4>
+                    <ul class="mt-4 space-y-3 text-sm text-[#D6D3D1]">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="instagram" class="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5"></i>
+                            <a href="https://www.instagram.com/beglowiing/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+                                Joias — BE GLOWING: <span class="text-[#E6CFA3]">@beglowiing</span>
+                            </a>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="instagram" class="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5"></i>
+                            <a href="https://www.instagram.com/biajunqueiramake/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+                                Maquiagem — Beatriz Junqueira: <span class="text-[#E6CFA3]">@biajunqueiramake</span>
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-[#C5A059] shrink-0"></i>
+                            <a href="https://wa.me/554896147646" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">(48) 9614-7646</a>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5"></i>
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=Rua+Tacito+Pinho+149+Campo+de+Fora+Laguna+SC"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="hover:text-white transition-colors leading-relaxed"
+                            >
+                                Rua Tácito Pinho, 149 — Campo de Fora, Laguna - SC
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="calendar-check" class="w-4 h-4 text-[#C5A059] shrink-0"></i>
+                            <span>Atendimento mediante agendamento</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#A8A29E]">
+                <p>&copy; 2026 Be Glowing &amp; Glam Beauty Studio. Todos os direitos reservados.</p>
+                <p>Prata 925 · Semijoias 18k · Glam Beauty Studio</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="productModalBackdrop" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-brand-canvas rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-brand-subtle my-auto max-h-[92vh] flex flex-col">
+            <div class="flex justify-end p-4 pb-0">
+                <button
+                    id="productModalClose"
+                    type="button"
+                    aria-label="Fechar detalhes"
+                    class="p-2 rounded-full text-[#57534E] hover:text-brand-ink hover:bg-[#EFE9E3] transition-colors"
+                >
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="overflow-y-auto px-6 pb-8 pt-2 sm:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                    <div class="product-media-frame rounded-2xl overflow-hidden">
+                        <img id="modalProductImage" src="" alt="" class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-2">
+                            <span id="modalProductCategory" class="text-[11px] uppercase tracking-[0.22em] text-brand-gold font-semibold"></span>
+                            <span id="modalProductBadge" class="hidden text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900"></span>
+                        </div>
+                        <h3 id="modalProductName" class="font-editorial text-3xl sm:text-4xl text-brand-ink mt-2"></h3>
+                        <p id="modalProductPrice" class="text-2xl font-semibold text-brand-ink mt-4"></p>
+                        <p id="modalProductInstallments" class="text-xs text-[#57534E] mt-1"></p>
+
+                        <div class="mt-6 space-y-4 border-t border-brand-subtle pt-5">
+                            <div>
+                                <h4 class="text-xs uppercase tracking-[0.18em] text-[#78716C] font-semibold">Banho &amp; Especificações</h4>
+                                <p id="modalProductMaterial" class="text-sm text-[#44403C] mt-1.5 leading-relaxed"></p>
+                            </div>
+                            <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-white border border-brand-subtle">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="text-xs font-semibold text-brand-ink">Garantia Be Glowing</p>
+                                    <p id="modalProductWarranty" class="text-xs text-[#57534E] mt-0.5"></p>
+                                </div>
+                            </div>
+                            <p id="modalProductStock" class="text-xs text-[#57534E]"></p>
+                        </div>
+
+                        <button
+                            id="modalAddToCartBtn"
+                            type="button"
+                            class="btn-primary mt-6 w-full py-3.5 px-6 rounded-full text-sm font-medium tracking-wide inline-flex items-center justify-center gap-2"
+                        >
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            <span>Adicionar à Sacola</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="modalRelatedSection" class="hidden mt-10 pt-8 border-t border-brand-subtle">
+                    <h4 class="font-editorial text-2xl text-brand-ink mb-4">Você também pode amar</h4>
+                    <div id="modalRelatedGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="bookingModalBackdrop" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-brand-subtle animate-fade-in">
+            <div class="flex items-start justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-[0.2em] text-brand-gold font-semibold">Pré-reserva realizada</p>
+                        <h3 class="font-editorial text-3xl text-brand-ink">Horário Reservado!</h3>
+                    </div>
+                </div>
+                <button
+                    id="bookingModalClose"
+                    type="button"
+                    aria-label="Fechar modal"
+                    class="p-2 rounded-full text-[#78716C] hover:text-brand-ink hover:bg-[#FAF8F5]"
+                >
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="bookingModalSummary" class="mt-6 rounded-2xl bg-brand-canvas border border-brand-subtle p-4 text-sm text-[#44403C] space-y-2"></div>
+
+            <div class="mt-6 flex flex-col gap-3">
+                <a
+                    id="bookingModalWhatsappLink"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full py-3.5 px-6 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors shadow-md shadow-emerald-600/20"
+                >
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Confirmar no WhatsApp</span>
+                </a>
+                <button
+                    id="bookingModalDoneBtn"
+                    type="button"
+                    class="w-full py-3 px-6 rounded-full border border-[#D6CEC2] text-xs font-medium text-[#57534E] hover:text-brand-ink hover:bg-[#FAF8F5] transition-colors"
+                >
+                    Voltar para a vitrine
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cartDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs">
+        <aside id="cartDrawerPanel" class="drawer-panel fixed top-0 right-0 h-full w-full max-w-md bg-brand-canvas shadow-2xl flex flex-col border-l border-brand-subtle">
+            <div class="px-6 py-5 border-b border-brand-subtle flex items-center justify-between bg-white/80">
+                <div>
+                    <h3 class="font-editorial text-2xl text-brand-ink">Sua Sacola</h3>
+                    <p class="text-xs text-[#78716C]">Finalize seu pedido com atendimento exclusivo</p>
+                </div>
+                <button
+                    id="cartCloseBtn"
+                    type="button"
+                    aria-label="Fechar sacola"
+                    class="p-2 rounded-full text-[#57534E] hover:text-brand-ink hover:bg-[#EFE9E3]"
+                >
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="px-6 py-3.5 bg-[#EFE9E3]/70 border-b border-brand-subtle">
+                <p id="cartShippingText" class="text-xs font-medium text-brand-ink"></p>
+                <div class="mt-2 h-1.5 w-full rounded-full bg-white overflow-hidden">
+                    <div id="cartShippingBar" class="h-full bg-brand-gold transition-all duration-300" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto px-6 py-5">
+                <div id="cartItemsContainer" class="space-y-4"></div>
+                <div id="cartEmptyState" class="hidden text-center py-16">
+                    <i data-lucide="shopping-bag" class="w-10 h-10 text-[#C5A059] mx-auto mb-3"></i>
+                    <p class="font-editorial text-2xl text-brand-ink">Sua sacola está vazia</p>
+                    <p class="text-xs text-[#78716C] mt-1">Explore nossas peças em Prata 925 e Ouro 18k.</p>
+                </div>
+            </div>
+
+            <div id="cartFooter" class="hidden px-6 py-5 border-t border-brand-subtle bg-white space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-[#57534E]">Subtotal</span>
+                    <span id="cartSubtotal" class="font-editorial text-2xl font-semibold text-brand-ink">R$ 0,00</span>
+                </div>
+                <button
+                    id="cartCheckoutWhatsappBtn"
+                    type="button"
+                    class="w-full py-3.5 px-6 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors shadow-md shadow-emerald-600/20"
+                >
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Finalizar Pedido pelo WhatsApp</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <div id="toastContainer" class="fixed top-5 left-1/2 -translate-x-1/2 z-[70] flex flex-col items-center gap-2 pointer-events-none w-full max-w-sm px-4"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
