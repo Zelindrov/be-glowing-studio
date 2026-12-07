@@ -109,12 +109,29 @@ window.handleEditorialImageError = function handleEditorialImageError(imgElement
     imgElement.src = fallbackUrl;
 };
 
+let activeErrorToastTimer = null;
+
 function showToast(message, variant = "dark") {
     const container = document.getElementById("toastContainer");
     if (!container) {
         return;
     }
+    if (variant === "error") {
+        const existingErrorToast = container.querySelector('[data-toast-variant="error"]');
+        if (existingErrorToast) {
+            existingErrorToast.textContent = message;
+            if (activeErrorToastTimer) {
+                clearTimeout(activeErrorToastTimer);
+            }
+            activeErrorToastTimer = setTimeout(() => {
+                existingErrorToast.remove();
+                activeErrorToastTimer = null;
+            }, 3400);
+            return;
+        }
+    }
     const toast = document.createElement("div");
+    toast.dataset.toastVariant = variant;
     const colorClasses =
         variant === "error"
             ? "bg-red-700 text-white"
@@ -124,9 +141,15 @@ function showToast(message, variant = "dark") {
     toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs font-medium tracking-wide animate-fade-in ${colorClasses}`;
     toast.textContent = message;
     container.appendChild(toast);
-    setTimeout(() => {
+    const timerId = setTimeout(() => {
         toast.remove();
+        if (variant === "error") {
+            activeErrorToastTimer = null;
+        }
     }, 3400);
+    if (variant === "error") {
+        activeErrorToastTimer = timerId;
+    }
 }
 
 function refreshIcons() {

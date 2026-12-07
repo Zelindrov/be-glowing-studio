@@ -1,8 +1,10 @@
+import asyncio
 from collections.abc import AsyncGenerator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from app.core.config import settings
 from app.core.database import Base, SessionLocal, engine
@@ -17,12 +19,23 @@ UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
     UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
-    Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-    try:
-        seed_initial_data(db)
-    finally:
-        db.close()
+    last_error: Exception | None = None
+    for attempt in range(3):
+        db = SessionLocal()
+        try:
+            Base.metadata.create_all(bind=engine)
+            seed_initial_data(db)
+            last_error = None
+            break
+        except Exception as exc:
+            last_error = exc
+            db.rollback()
+            if attempt < 2:
+                await asyncio.sleep(2)
+        finally:
+            db.close()
+    if last_error is not None:
+        raise last_error
     yield
 
 
@@ -33,6 +46,15 @@ app = FastAPI(
     redoc_url=None if settings.is_production else "/redoc",
     openapi_url=None if settings.is_production else "/openapi.json",
 )
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(_: Request, __: Exception) -> JSONResponse:
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Erro interno no servidor."},
+        headers={"Access-Control-Allow-Origin": "*"},
+    )
 
 
 @app.middleware("http")
@@ -49,9 +71,8 @@ async def add_security_headers(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins,
-    allow_origin_regex=r"^https://beglowingstudio(-[a-z0-9-]+)?\.vercel\.app$",
-    allow_credentials=True,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )

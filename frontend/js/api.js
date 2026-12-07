@@ -1,16 +1,19 @@
 const PRODUCTION_API_URL = "https://be-glowing-studio.onrender.com";
 
 const LOCAL_HOSTNAMES = new Set(["127.0.0.1", "localhost"]);
+const IS_LOCAL_ENV = LOCAL_HOSTNAMES.has(window.location.hostname);
 
-const API_BASE_URL = LOCAL_HOSTNAMES.has(window.location.hostname)
+const API_BASE_URL = IS_LOCAL_ENV
     ? "http://127.0.0.1:8000"
     : PRODUCTION_API_URL.replace(/\/+$/, "");
 
 const AUTH_TOKEN_STORAGE_KEY = "be_glowing_token";
-const REQUEST_TIMEOUT_MS = 60000;
+const PER_ATTEMPT_TIMEOUT_MS = IS_LOCAL_ENV ? 8000 : 25000;
+const TOTAL_RETRY_WINDOW_MS = 45000;
 const COLD_START_THRESHOLD_MS = 2500;
 const RETRYABLE_GATEWAY_STATUSES = new Set([502, 503, 504]);
-const GET_RETRY_DELAYS_MS = [2000, 4000, 6000];
+const MAX_GET_ATTEMPTS = 4;
+const GET_RETRY_DELAYS_MS = [2000, 3500, 5000];
 
 const coldStartState = {
     pendingCount: 0,
@@ -40,7 +43,7 @@ function renderDefaultWakeupBanner(visible) {
         banner.className =
             "fixed top-3 left-1/2 -translate-x-1/2 z-[65] px-4 py-2 rounded-full bg-[#1C1917]/95 text-[#FAF8F5] border border-[#C5A059]/40 shadow-lg text-xs font-medium tracking-wide flex items-center gap-2 pointer-events-none";
         banner.innerHTML =
-            '<span class="w-2 h-2 rounded-full bg-[#C5A059] animate-pulse"></span><span>Conectando ao servidor, isso pode levar alguns segundos...</span>';
+            '<span class="w-2 h-2 rounded-full bg-[#C5A059] animate-pulse"></span><span>Acordando o servidor, aguarde alguns segundos...</span>';
         document.body.appendChild(banner);
     }
     banner.classList.remove("hidden");
@@ -213,12 +216,15 @@ async function apiRequest(path, options = {}) {
         headers: requestHeaders,
         body: body !== undefined ? (isFormData ? body : JSON.stringify(body)) : undefined,
     };
+    if (normalizedMethod === "GET") {
+        fetchOptions.cache = "no-store";
+    }
 
     const normalizedPath = path.startsWith("/") ? path : `/${path}`;
     const targetUrl = `${API_BASE_URL}${normalizedPath}`;
 
     const startedAt = Date.now();
-    const maxAttempts = normalizedMethod === "GET" ? GET_RETRY_DELAYS_MS.length + 1 : 1;
+    const maxAttempts = normalizedMethod === "GET" ? MAX_GET_ATTEMPTS : 1;
     let response = null;
     let gotServerResponse = false;
 
@@ -226,8 +232,9 @@ async function apiRequest(path, options = {}) {
     try {
         for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
             const elapsedMs = Date.now() - startedAt;
-            const remainingMs = REQUEST_TIMEOUT_MS - elapsedMs;
-            if (remainingMs <= 0) {
+            const remainingWindowMs = TOTAL_RETRY_WINDOW_MS - elapsedMs;
+            const attemptTimeoutMs = Math.min(PER_ATTEMPT_TIMEOUT_MS, remainingWindowMs);
+            if (attemptTimeoutMs <= 0) {
                 throw new ApiError(
                     "O servidor demorou para responder. Tente novamente em instantes.",
                     408
@@ -238,24 +245,23 @@ async function apiRequest(path, options = {}) {
                 response = await fetchWithTimeout(
                     targetUrl,
                     fetchOptions,
-                    remainingMs
+                    attemptTimeoutMs
                 );
             } catch (err) {
                 const isAbort = err && err.name === "AbortError";
                 const canRetry =
                     normalizedMethod === "GET" &&
-                    !isAbort &&
                     attempt < maxAttempts - 1;
                 if (canRetry) {
-                    const delay = GET_RETRY_DELAYS_MS[attempt];
-                    if (Date.now() - startedAt + delay < REQUEST_TIMEOUT_MS) {
+                    const delay = GET_RETRY_DELAYS_MS[attempt] || 2000;
+                    if (Date.now() - startedAt + delay < TOTAL_RETRY_WINDOW_MS) {
                         await sleep(delay);
                         continue;
                     }
                 }
                 if (isAbort) {
                     throw new ApiError(
-                        "Tempo limite de conexão atingido (60s). Tente novamente em instantes.",
+                        "Tempo limite de conexão atingido. Tente novamente em instantes.",
                         408
                     );
                 }
@@ -270,8 +276,8 @@ async function apiRequest(path, options = {}) {
                 RETRYABLE_GATEWAY_STATUSES.has(response.status) &&
                 attempt < maxAttempts - 1;
             if (shouldRetryGateway) {
-                const delay = GET_RETRY_DELAYS_MS[attempt];
-                if (Date.now() - startedAt + delay < REQUEST_TIMEOUT_MS) {
+                const delay = GET_RETRY_DELAYS_MS[attempt] || 2000;
+                if (Date.now() - startedAt + delay < TOTAL_RETRY_WINDOW_MS) {
                     await sleep(delay);
                     continue;
                 }
